@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NLP Master: From Text to Brain</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/universal-sentence-encoder"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- For Embeddings Plot -->
+</head>
+
+<body>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="container">
+            <h1 class="glitch" data-text="NLP MASTER">NLP MASTER</h1>
+            <p class="subtitle">Interactive visual guide to teaching computers how to read.</p>
+            <div class="hero-visual">
+                <span class="matrix-text" id="heroText">Hello World</span>
+            </div>
+            <button class="btn-start"
+                onclick="document.getElementById('level1').scrollIntoView({behavior: 'smooth'})">Start Journey
+                ⬇</button>
+        </div>
+    </header>
+
+    <div class="main-layout">
+        <!-- SIDEBAR NAVIGATION -->
+        <nav class="sidebar">
+            <ul>
+                <li onclick="scrollToLevel('level1')" class="active">1. Noise Removal & Normalization</li>
+                <li onclick="scrollToLevel('level2')">2. Tokenization</li>
+                <li onclick="scrollToLevel('level3')">3. Stop Word Removal</li>
+                <li onclick="scrollToLevel('level4')">4. Stemming vs Lemmatization</li>
+                <li onclick="scrollToLevel('level5')">5. Vectorization</li>
+                <li onclick="scrollToLevel('level6')">6. Vector Embeddings</li>
+                <li onclick="scrollToLevel('level7')">7. Padding</li>
+                <li onclick="scrollToLevel('level8')">8. RNN (The Time Traveller)</li>
+            </ul>
+        </nav>
+
+        <!-- CONTENT AREA -->
+        <main class="content">
+
+            <!-- LEVEL 1: NOISE REMOVAL & NORMALIZATION -->
+            <section id="level1" class="level">
+                <div class="level-header">
+                    <h2>Level 1: Noise Removal & Normalization 🧹</h2>
+                    <p><strong>Intuition:</strong></p>
+                    <ul class="explanation-list">
+                        <li>Computers are extremely literal (e.g., "Help" ≠ "help!").</li>
+                        <li>We must "tidy up" raw data by removing punctuation and standardizing case.</li>
+                        <li>This ensures the model treats variations as the same word.</li>
+                    </ul>
+                </div>
+                <div class="playground">
+                    <div class="input-group">
+                        <label>Input Text:</label>
+                        <input type="text" id="l1-input" value="Ugh... The deliveries were DELAYED!! #annoyed">
+                    </div>
+                    <button class="btn-action" onclick="runLevel1()">Clean Text ⚡</button>
+                    <div class="output-area" id="l1-output">
+                        <span class="placeholder">Result will appear here...</span>
+                    </div>
+                </div>
+                <div class="code-toggle" onclick="toggleCode('l1-code')">Show Python Code 🐍</div>
+                <div id="l1-code" class="code-block hidden">
+                    <pre>text = text.lower()
+import string
+text = text.translate(str.maketrans('', '', string.punctuation))</pre>
+                </div>
+
+                <!-- LEVEL 1 CHALLENGE -->
+                <div class="challenge-box">
+                    <h3>🏆 Challenge: Fix the Glitch</h3>
+                    <p><strong>Mission:</strong> Clean this messy text to reveal the secret message.</p>
+                    <div class="input-group">
+                        <label>Glitch Signal: <span style="font-family:monospace; color:red;">HeLLo...
+                                WoRLD!!</span></label>
+                        <input type="text" id="l1-challenge-input" placeholder="Type the clean version here..."
+                            value="">
+                    </div>
+                    <button class="btn-action" onclick="checkLevel1Challenge()">Check Answer</button>
+                    <div id="l1-challenge-result" class="result-msg"></div>
+                </div>
+            </section>
+
+            <!-- LEVEL 2: TOKENIZATION -->
+            <section id="level2" class="level">
+                <div class="level-header">
+                    <h2>Level 2: Tokenization 🪓</h2>
+                    <p><strong>Intuition: The Lego Analogy</strong> 🧱</p>
+                    <ul class="explanation-list">
+                        <li>Imagine a sentence is a <strong>Lego Structure</strong>.</li>
+                        <li><strong>Tokenization</strong> is breaking it down into individual <strong>Bricks</strong> so
+                            the computer can process them.</li>
+                        <li><strong>Simple Split:</strong> Breaks text by spaces (Whole Bricks). Good for common words.
+                        </li>
+                        <li><strong>BERT Tokenizer:</strong> Can break complex words into smaller pieces (Sub-words) if
+                            needed. Like taking a big brick apart.</li>
+                    </ul>
+                </div>
+                <div class="playground">
+                    <div class="control-panel">
+                        <button class="btn-option active" id="btn-split" onclick="setLevel2Mode('split')">Simple Split
+                            (Whole Words)</button>
+                        <button class="btn-option" id="btn-bert" onclick="setLevel2Mode('bert')">BERT Tokenizer
+                            (Sub-words)</button>
+                    </div>
+
+                    <!-- INFO BOX -->
+                    <div id="l2-info-box" class="info-box hidden"
+                        style="background:#eff6ff; border:1px solid #bfdbfe; color:#1e40af; padding:1rem; border-radius:0.5rem; margin-bottom:1rem; margin-top:0.5rem;">
+                        <h4 style="margin-top:0;">🤖 The Smart Reader (BERT)</h4>
+                        <p style="font-size:0.85rem; color:#60a5fa; margin-bottom:0.5rem; margin-top:0.2rem;">
+                            (Bidirectional Encoder Representations from Transformers)</p>
+                        <p style="margin-bottom:0; font-size:0.95rem;">
+                            Unlike simple splitting, BERT reads the <strong>whole sentence at once</strong>
+                            (left-to-right & right-to-left) to understand context.
+                            It breaks complex words into smaller <strong>Lego pieces</strong> (Sub-words) for better
+                            understanding.
+                        </p>
+                    </div>
+
+                    <div class="visual-chop" id="l2-visual">
+                        <!-- Bubbles will appear here -->
+                        <div class="token-bubble">ugh</div>
+                        <div class="token-bubble">the</div>
+                        <div class="token-bubble">deliveries</div>
+                    </div>
+                </div>
+                <div class="code-toggle" onclick="toggleCode('l2-code')">Show Python Code 🐍</div>
+                <div id="l2-code" class="code-block hidden">
+                    <pre># Simple
+tokens = text.split()
+
+# BERT
+tokenizer.tokenize("microtransaction") 
+# ['micro', 'transaction']</pre>
+                </div>
+
+                <!-- LEVEL 2 CHALLENGE -->
+                <div class="challenge-box">
+                    <h3>🏆 Challenge: Token Hunter</h3>
+                    <p><strong>Mission:</strong> Find a sentence that splits into exactly <strong>5 tokens</strong>
+                        using "Simple Split".</p>
+                    <div class="input-group">
+                        <input type="text" id="l2-challenge-input" placeholder="Type a sentence here..."
+                            onkeyup="checkLevel2Challenge()">
+                    </div>
+                    <button class="btn-action" onclick="checkLevel2Challenge()">Check Answer</button>
+                    <p class="hint-text" style="margin-top:0.5rem; font-size:0.85rem; color:#64748b;"><em>Tip: Try a
+                            simple sentence like "I love learning about AI".</em></p>
+                    <div id="l2-challenge-result" class="result-msg">Token Count: 0</div>
+                </div>
+            </section>
+
+            <!-- LEVEL 3: STOP WORD REMOVAL -->
+            <section id="level3" class="level">
+                <div class="level-header">
+                    <h2>Level 3: Stop Word Removal 🛑</h2>
+                    <p><strong>Intuition:</strong></p>
+                    <ul class="explanation-list">
+                        <li>Words like 'the', 'is', 'at' appear everywhere but carry little meaning.</li>
+                        <li>Removing them reduces noise and focuses the model on important content.</li>
+                        <li>Analogy: Like a student using a highlighter to mark only key terms in a textbook.</li>
+                    </ul>
+                </div>
+                <div class="playground">
+                    <div class="word-container" id="l3-container">
+                        <!-- Generated by JS -->
+                    </div>
+                    <div class="actions">
+                        <button class="btn-action" onclick="runLevel3()">Filter Stop Words 🌪️</button>
+                        <button class="btn-reset" onclick="resetLevel3()">Reset</button>
+                    </div>
+                    <div class="alert-box hidden" id="l3-trap-alert">
+                        ⚠️ <strong>Trap Detected!</strong> Removing "NOT" flips the meaning!
+                    </div>
+                </div>
+                <div class="code-toggle" onclick="toggleCode('l3-code')">Show Python Code 🐍</div>
+                <div id="l3-code" class="code-block hidden">
+                    <pre>from nltk.corpus import stopwords
+stop_words = set(stopwords.words('english'))
+filtered = [w for w in tokens if w not in stop_words]</pre>
+                </div>
+            </section>
+
+            <!-- LEVEL 4: STEMMING VS LEMMATIZATION -->
+            <section id="level4" class="level">
+                <div class="level-header">
+                    <h2>Level 4: Stemming vs Lemmatization 🌱</h2>
+                    <p><strong>The Battle: "The Chopper vs. The Linguist"</strong></p>
+                    <ul class="explanation-list">
+                        <li><strong>Stemming (The Chopper 🪓):</strong> Chops off the ends of words blindly. It's fast,
+                            but aggressive. Often leaves incomplete words (e.g., "Caring" → "Car").</li>
+                        <li><strong>Lemmatization (The Linguist 📖):</strong> Looks up the word in a massive dictionary
+                            to find its true origin (lemma). Accurate, but requires more knowledge (e.g., "Better" →
+                            "Good").</li>
+                    </ul>
+                </div>
+                <div class="playground">
+                    <div class="control-panel">
+                        <label>Try a word:</label>
+                        <input type="text" id="l4-input" value="Caring">
+                        <div class="quick-actions">
+                            <span class="badgew" onclick="setL4Input('Caring')">Caring</span>
+                            <span class="badgew" onclick="setL4Input('Better')">Better</span>
+                            <span class="badgew" onclick="setL4Input('Wolves')">Wolves</span>
+                            <span class="badgew" onclick="setL4Input('Mice')">Mice</span>
+                        </div>
+                    </div>
+                    <button class="btn-action" onclick="runLevel4()">Compare Approaches ⚔️</button>
+
+                    <div class="comparison-container">
+                        <!-- STEMMER -->
+                        <div class="card chopper-card">
+                            <h3>🪓 The Chopper (Stemmer)</h3>
+                            <div class="process-anim" id="l4-stem-anim">waiting...</div>
+                            <div class="result-box" id="l4-stem-result">?</div>
+                            <p class="note">Just chops the suffix.</p>
+                        </div>
+
+                        <!-- LEMMATIZER -->
+                        <div class="card linguist-card">
+                            <h3>📖 The Linguist (Lemmatizer)</h3>
+                            <div class="process-anim" id="l4-lemma-anim">waiting...</div>
+                            <div class="result-box" id="l4-lemma-result">?</div>
+                            <p class="note">Consults the dictionary.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="code-toggle" onclick="toggleCode('l4-code')">Show Python Code 🐍</div>
+                <div id="l4-code" class="code-block hidden">
+                    <pre>from nltk.stem import PorterStemmer, WordNetLemmatizer
+
+# Stemmer (The Chopper)
+stemmer.stem("caring") # Output: "car" ⚠️
+
+# Lemmatizer (The Linguist)
+lemmatizer.lemmatize("caring") # Output: "care" ✅</pre>
+                </div>
+
+                <!-- LEVEL 4 CHALLENGE -->
+                <div class="challenge-box">
+                    <h3>🏆 Challenge: Exception Hunt</h3>
+                    <p><strong>Mission:</strong> Find a word where the <strong>Stemmer</strong> and
+                        <strong>Lemmatizer</strong> produce DIFFERENT results.
+                    </p>
+                    <div class="input-group">
+                        <input type="text" id="l4-challenge-input"
+                            placeholder="Try words like: Meeting, Better, Wolves..." onkeyup="checkLevel4Challenge()">
+                    </div>
+                    <div id="l4-challenge-result" class="result-msg">Status: Waiting...</div>
+                </div>
+            </section>
+
+            <!-- LEVEL 5: VECTORIZATION -->
+            <section id="level5" class="level">
+                <div class="level-header">
+                    <h2>Level 5: Vectorization (Bag of Words) 🔢</h2>
+                    <p><strong>The Problem:</strong> Math equations cannot multiply "Apples". We need numbers.</p>
+
+                    <div class="concept-box">
+                        <p><strong>❌ Naive Idea 1:</strong> "Just number them! Apple=1, Banana=2..."</p>
+                        <p class="small-text">Why it fails: The model thinks "Banana" (2) is double "Apple" (1).</p>
+                    </div>
+
+                    <div class="concept-box" style="background: #fff1f2; border-color: #fda4af;">
+                        <p><strong>⚠️ Naive Idea 2: One-Hot Encoding</strong></p>
+                        <p class="small-text">
+                            <strong>The Problem:</strong> If English has 50,000 words, every single word needs a vector
+                            of size 50,000 (mostly zeros).
+                            This is <strong>huge, wasteful, and slow</strong>.
+                        </p>
+                    </div>
+
+                    <p><strong>✅ The Solution: Bag of Words (Frequency)</strong></p>
+                    <p style="font-size: 0.9rem; color: #475569; margin-bottom: 1rem;">
+                        We assume that sentences containing the <strong>same set of words</strong> generally have the
+                        <strong>same meaning</strong>.
+                        ("Good movie" ≈ "Movie is good").
+                    </p>
+
+                    <div class="step-box">
+                        <h3 class="step-header">Step 1: The Global Vocabulary 🌍</h3>
+                        <p>Imagine our AI only knows these 10 words (The Universe). Anything else is "unknown".</p>
+                        <div class="vocab-display-static">
+                            ["win", "free", "money", "ugh", "deliveries", "delayed", "seriously", "hate", "waiting",
+                            "annoyed"]
+                        </div>
+                    </div>
+
+                    <div class="step-box">
+                        <h3 class="step-header">Step 2: Demonstration 👨‍🏫</h3>
+                        <p>Let's vectorize the sentence: <strong>"Win free money"</strong></p>
+                        <p>We go through our list and check attendance:</p>
+                        <div class="demo-table">
+                            <table class="simple-table">
+                                <tr>
+                                    <td>Word</td>
+                                    <td><strong>win</strong></td>
+                                    <td><strong>free</strong></td>
+                                    <td><strong>money</strong></td>
+                                    <td>ugh</td>
+                                    <td>...</td>
+                                </tr>
+                                <tr>
+                                    <td>Count</td>
+                                    <td class="highlight-cell">1</td>
+                                    <td class="highlight-cell">1</td>
+                                    <td class="highlight-cell">1</td>
+                                    <td>0</td>
+                                    <td>0</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <p>Resulting Vector: <span class="binary-code">[ 1, 1, 1, 0, 0 ... ]</span></p>
+                    </div>
+
+                    <div class="concept-box" style="background: #f0f9ff; border-color: #bae6fd; margin: 1.5rem 0;">
+                        <p><strong>🤔 Question: What happens to unknown words?</strong></p>
+                        <div class="small-text" style="color: #0369a1;">
+                            <p style="margin-bottom:0.5rem"><strong>Example Sentence:</strong> "Win
+                                <strong>huge</strong> money"
+                            </p>
+                            <p><strong>Answer:</strong> We simply <strong>ignore</strong> them. The model only sees
+                                "Win" and "Money".</p>
+                        </div>
+                    </div>
+
+                    <div class="step-box highlight-step">
+                        <h3 class="step-header">Step 3: Your Turn 💡</h3>
+                        <p>Try it yourself! Type a sentence below and watch the vector build in real-time.</p>
+                    </div>
+                </div>
+                <div class="playground">
+                    <div class="input-group">
+                        <label>Your Sentence:</label>
+                        <input type="text" id="l5-input" value="win money win" onkeyup="updateLevel5()"
+                            placeholder="Try typing 'win free money'...">
+                        <div id="l5-ignored" class="ignored-section hidden">
+                            <span class="ignored-label">Ignored (Unknown):</span>
+                            <span id="l5-ignored-list"></span>
+                        </div>
+                    </div>
+
+                    <div class="vector-table-container">
+                        <div class="v-label"> vocabulary (Fixed Universe)</div>
+                        <div class="v-row-header" id="l5-vocab-row">
+                            <!-- JS will populate -->
+                        </div>
+
+                        <div class="v-label"> Vector (Frequency Count)</div>
+                        <div class="v-row-count" id="l5-vector-row">
+                            <!-- JS will populate -->
+                        </div>
+                    </div>
+
+                    <div class="vector-display">
+                        <span>Final Vector: </span>
+                        <span id="l5-vector-final" class="binary-code">[ 2, 0, 1 ... ]</span>
+                    </div>
+
+                    <!-- LEVEL 5 CHALLENGE -->
+                    <div class="challenge-box">
+                        <h3>🏆 Challenge: Vector Mission</h3>
+                        <p><strong>Mission:</strong> Create a vector that has <strong>exactly three 1s</strong> (3
+                            unique words, used once). Zeros don't matter.</p>
+                        <div id="l5-challenge-result" class="result-msg">Current Ones: 0</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LEVEL 6: VECTOR EMBEDDINGS -->
+            <section id="level6" class="level">
+                <div class="level-header">
+                    <h2>Level 6: Vector Embeddings (The DNA) 🧬</h2>
+
+                    <div class="concept-box" style="background: #fffbeb; border-color: #fcd34d;">
+                        <p><strong>⚠️ The Limitation: Bag of Words has problems</strong></p>
+                        <ul class="explanation-list" style="margin-top:0.5rem; color: #92400e;">
+                            <li><strong>It's Huge:</strong> If English has 50,000 words, you get 49,999 zeros. Wasteful!
+                            </li>
+                            <li><strong>It's Dumb:</strong> It thinks "Happy" and "Joy" are totally different because
+                                they are different words. It doesn't know meanings.</li>
+                        </ul>
+                    </div>
+
+                    <p><strong>✅ The Solution: Word Embeddings (Personality Types)</strong></p>
+                    <p>The computer learns a "Genetic Code" (Vector) for each word. Similar words get similar numbers.
+                    </p>
+
+                    <div class="demo-table" style="margin: 1.5rem 0;">
+                        <table class="simple-table">
+                            <tr style="background:#f1f5f9; font-weight:bold;">
+                                <td>Word</td>
+                                <td>Feature 1 (Royal)</td>
+                                <td>Feature 2 (Gender)</td>
+                                <td>Feature 3 (Food)</td>
+                                <td style="background:#e0f2fe; color:#0369a1;">Final Vector</td>
+                            </tr>
+                            <tr>
+                                <td><strong>King</strong> 🤴</td>
+                                <td class="highlight-cell">0.99</td>
+                                <td>0.99</td>
+                                <td>0.05</td>
+                                <td style="font-family:monospace; font-weight:bold;">[ 0.99, 0.99, 0.05 ]</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Queen</strong> 👸</td>
+                                <td class="highlight-cell">0.99</td>
+                                <td>0.05</td>
+                                <td>0.05</td>
+                                <td style="font-family:monospace; font-weight:bold;">[ 0.99, 0.05, 0.05 ]</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Apple</strong> 🍎</td>
+                                <td>0.01</td>
+                                <td>0.50</td>
+                                <td class="highlight-cell">0.95</td>
+                                <td style="font-family:monospace; font-weight:bold;">[ 0.01, 0.50, 0.95 ]</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <p><strong>The Magic:</strong> Notice "King" and "Queen" both have high scores for
+                        <strong>Royal</strong>. The model figured that out by itself!
+                    </p>
+                </div>
+                <div class="playground">
+                    <div class="input-pair">
+                        <input type="text" id="l6-w1" value="King">
+                        <input type="text" id="l6-w2" value="Queen">
+                        <button onclick="updateEmbedding()">Compare</button>
+                    </div>
+                    <div class="similarity-score" id="l6-score">Similarity: 95%</div>
+                    <div class="chart-container">
+                        <canvas id="embeddingChart"></canvas>
+                    </div>
+                    <!-- LEVEL 6 CHALLENGE -->
+                    <div class="challenge-box">
+                        <h3>🏆 Challenge: Similarity Search</h3>
+                        <p><strong>Mission:</strong> Find a word pair with <strong>> 80% Similarity</strong>.</p>
+                        <div id="l6-challenge-result" class="result-msg">Current Best: 0%</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LEVEL 7: PADDING -->
+            <section id="level7" class="level">
+                <div class="level-header">
+                    <h2>Level 7: Padding (The Empty Desks) 📏</h2>
+
+                    <!-- PART 1: DICTIONARY IDs -->
+                    <div style="margin-bottom: 2rem; border-bottom: 2px dashed #cbd5e1; padding-bottom: 2rem;">
+                        <p><strong>Step 1: The Roll Call (Giving Words Numbers)</strong> 🔢</p>
+                        <p>Before we can pad, we must turn Words into Numbers. We create a list of <strong>Unique
+                                Words</strong> (Vocabulary) and give each one a permanent ID.</p>
+
+                        <div class="demo-table"
+                            style="background: #fffbeb; border-color: #fcd34d; margin-top:0.5rem; display:flex; gap: 1rem; align-items: center; justify-content: center; flex-wrap: wrap;">
+                            <div style="text-align:center;">
+                                <div style="font-weight:bold; margin-bottom:0.5rem;">The Dictionary</div>
+                                <table class="simple-table" style="width: auto; margin: 0 auto; font-size: 0.9rem;">
+                                    <tr>
+                                        <td>AI</td>
+                                        <td>➞</td>
+                                        <td><strong>5</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td>about</td>
+                                        <td>➞</td>
+                                        <td><strong>10</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td>learning</td>
+                                        <td>➞</td>
+                                        <td><strong>22</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td>I</td>
+                                        <td>➞</td>
+                                        <td><strong>90</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td>love</td>
+                                        <td>➞</td>
+                                        <td><strong>400</strong></td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div style="font-size: 1.5rem;">➞</div>
+                            <div>
+                                <p>"I love learning about AI"</p>
+                                <p
+                                    style="font-family:monospace; font-weight:bold; color: #0369a1; background:#e0f2fe; padding:4px; border-radius:4px;">
+                                    [ 90, 400, 22, 10, 5 ]</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PART 2: PADDING -->
+                    <p><strong>Step 2: The Training Batch (Making a Matrix)</strong> 🧊</p>
+                    <div class="concept-box" style="background: #fff1f2; border-color: #fda4af;">
+                        <p><strong>⚠️ The Rule: Uniform Shapes Required</strong></p>
+                        <p class="small-text">To train a model efficiently on a GPU, we process sentences in groups
+                            called <strong>Batches</strong>.
+                            Think of a Batch as a perfect rectangular matrix. Every row must be the same length.</p>
+                    </div>
+
+                    <p><strong>Example: A Batch of 3 Sentences</strong></p>
+                    <p>We find the longest sentence in the group (Length 6) and pad the others with zeros to match it.
+                    </p>
+
+                    <div class="demo-table" style="margin-top: 1rem; overflow-x: auto;">
+                        <table class="simple-table" style="width: 100%; text-align: left;">
+                            <tr style="background: #f8fafc; color: #64748b; font-size: 0.85rem;">
+                                <th style="padding: 10px;">Sentence</th>
+                                <th style="padding: 10px;">Token IDs (Raw)</th>
+                                <th style="padding: 10px;">Padded Data (The Matrix)</th>
+                            </tr>
+
+                            <!-- Sentence 1 -->
+                            <tr>
+                                <td style="padding: 10px; font-weight: 500;">1. "Hi"</td>
+                                <td style="padding: 10px; font-family: monospace; color: #64748b;">[ 10 ]</td>
+                                <td style="padding: 10px;">
+                                    <span class="v-item highlight">10</span>
+                                    <span class="v-item pad-token">0</span>
+                                    <span class="v-item pad-token">0</span>
+                                    <span class="v-item pad-token">0</span>
+                                    <span class="v-item pad-token">0</span>
+                                    <span class="v-item pad-token">0</span>
+                                </td>
+                            </tr>
+
+                            <!-- Sentence 2 -->
+                            <tr>
+                                <td style="padding: 10px; font-weight: 500;">2. "I love AI"</td>
+                                <td style="padding: 10px; font-family: monospace; color: #64748b;">[ 90, 400, 5 ]</td>
+                                <td style="padding: 10px;">
+                                    <span class="v-item highlight">90</span>
+                                    <span class="v-item highlight">400</span>
+                                    <span class="v-item highlight">5</span>
+                                    <span class="v-item pad-token">0</span>
+                                    <span class="v-item pad-token">0</span>
+                                    <span class="v-item pad-token">0</span>
+                                </td>
+                            </tr>
+
+                            <!-- Sentence 3 -->
+                            <tr>
+                                <td style="padding: 10px; font-weight: 500;">3. "Neural networks are cool"</td>
+                                <td style="padding: 10px; font-family: monospace; color: #64748b;">[ 30, 60, 70, 80 ]
+                                </td>
+                                <td style="padding: 10px;">
+                                    <span class="v-item highlight">30</span>
+                                    <span class="v-item highlight">60</span>
+                                    <span class="v-item highlight">70</span>
+                                    <span class="v-item highlight">80</span>
+                                    <span class="v-item pad-token">0</span>
+                                    <span class="v-item pad-token">0</span>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="concept-box" style="background: #eff6ff; border-color: #bfdbfe; margin-top: 1rem;">
+                        <p><strong>✅ Result: Structured Data</strong></p>
+                        <p class="small-text">Now we have a clean <strong>3 x 6 Matrix</strong>. The computer can
+                            multiply this entire block of numbers at once!</p>
+                    </div>
+                </div>
+                <div class="playground">
+                    <div class="input-group">
+                        <label>Your Item (Short Sentence):</label>
+                        <input type="text" id="l7-pad-input" value="I love learning about AI"
+                            onkeyup="runLevel7Padding()" placeholder="Type a short sentence...">
+                    </div>
+                    <div class="input-group">
+                        <label>Target Class Size:</label>
+                        <input type="number" id="l7-target-len" value="9" readonly style="width: 60px;">
+                    </div>
+
+                    <div class="vector-display" style="margin-bottom: 1rem;">
+                        <p style="margin-bottom: 0.5rem; font-size: 0.9rem; color: #64748b;"><strong>Step 1: Word
+                                IDs</strong> (from Dictionary):</p>
+                        <div id="l7-id-container" class="vocab-display-static"
+                            style="justify-content: flex-start; background: #fffbeb; border: 1px solid #fcd34d;">
+                            <!-- JS will populate IDs here -->
+                        </div>
+                    </div>
+
+                    <div class="vector-display">
+                        <p style="margin-bottom: 0.5rem; font-size: 0.9rem; color: #64748b;"><strong>Step 2: Padded
+                                IDs</strong> (The Final Input):</p>
+                        <div id="l7-box-container" class="vocab-display-static" style="justify-content: flex-start;">
+                            <!-- JS will populate padded boxes here -->
+                        </div>
+                    </div>
+                </div>
+                <div class="playground" style="margin-top: 2rem; border-top: 2px dashed #e2e8f0; padding-top: 1rem;">
+                    <h3>🧠 Your Turn: Be the Tokenizer!</h3>
+                    <p><strong>Challenge:</strong> Convert "AI is fun" to numbers and pad to length 5.</p>
+                    <p
+                        style="font-size: 0.9rem; background: #fff; padding: 0.5rem; display:inline-block; border:1px solid #cbd5e1; border-radius:4px;">
+                        <strong>Dictionary:</strong> AI=5, is=7, fun=9
+                    </p>
+
+                    <div style="margin-top: 1rem; display: flex; gap: 0.5rem; align-items: center;">
+                        <span style="font-weight:bold;">[</span>
+                        <input type="number" id="q7-1" class="quiz-input" style="width: 50px;">
+                        <input type="number" id="q7-2" class="quiz-input" style="width: 50px;">
+                        <input type="number" id="q7-3" class="quiz-input" style="width: 50px;">
+                        <input type="number" id="q7-4" class="quiz-input" style="width: 50px;">
+                        <input type="number" id="q7-5" class="quiz-input" style="width: 50px;">
+                        <span style="font-weight:bold;">]</span>
+                        <button onclick="checkLevel7Quiz()"
+                            style="margin-left: 1rem; background: #6366f1; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">Check</button>
+                    </div>
+                    <div id="q7-result" style="margin-top: 0.5rem; font-weight: bold;"></div>
+                </div>
+
+                <div class="code-toggle" onclick="toggleCode('l7-code')">Show Python Code 🐍</div>
+                <div id="l7-code" class="code-block hidden">
+                    <pre>from tensorflow.keras.preprocessing.sequence import pad_sequences
+# Max length = 7
+padded = pad_sequences([sequence], maxlen=7, padding='post')</pre>
+                </div>
+            </section>
+
+            <!-- LEVEL 8: RNN -->
+            <section id="level8" class="level">
+                <div class="level-header">
+                    <h2>Level 8: Recurrent Neural Networks (RNN) ⏳</h2>
+                    <p><strong>Intuition:</strong></p>
+                    <ul class="explanation-list">
+                        <li>Standard models treat words as isolated islands.</li>
+                        <li>RNNs have <strong>Memory</strong>. They process words in a sequence.</li>
+                        <li>The past context flows into the future, helping it understand phrases like "not happy".</li>
+                    </ul>
+                </div>
+                <div class="playground">
+                    <div class="rnn-diagram">
+                        <!-- SVG Animation -->
+                        <svg width="600" height="200" viewBox="0 0 600 200">
+                            <!-- Definitions -->
+                            <defs>
+                                <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5"
+                                    orient="auto">
+                                    <polygon points="0 0, 10 3.5, 0 7" fill="#333" />
+                                </marker>
+                            </defs>
+
+                            <!-- Nodes -->
+                            <circle cx="100" cy="100" r="30" class="rnn-node" id="node-t1" />
+                            <text x="100" y="105" text-anchor="middle" fill="white">t-1</text>
+
+                            <circle cx="300" cy="100" r="30" class="rnn-node" id="node-t2" />
+                            <text x="300" y="105" text-anchor="middle" fill="white">t</text>
+
+                            <circle cx="500" cy="100" r="30" class="rnn-node" id="node-t3" />
+                            <text x="500" y="105" text-anchor="middle" fill="white">t+1</text>
+
+                            <!-- Inputs -->
+                            <text x="100" y="160" text-anchor="middle" id="input-t1" class="input-text">Word 1</text>
+                            <text x="300" y="160" text-anchor="middle" id="input-t2" class="input-text">Word 2</text>
+                            <text x="500" y="160" text-anchor="middle" id="input-t3" class="input-text">Word 3</text>
+
+                            <!-- Connections -->
+                            <line x1="130" y1="100" x2="260" y2="100" class="rnn-conn" id="conn-1" stroke="#333"
+                                stroke-width="3" marker-end="url(#arrowhead)" />
+                            <line x1="330" y1="100" x2="460" y2="100" class="rnn-conn" id="conn-2" stroke="#333"
+                                stroke-width="3" marker-end="url(#arrowhead)" />
+
+                        </svg>
+                    </div>
+                    <div class="control-panel">
+                        <input type="text" id="l8-input" value="The movie was huge">
+                        <button class="btn-action" onclick="runRNN()">Process Sequence ▶️</button>
+                    </div>
+                    <div class="memory-log" id="l8-log">
+                        <!-- Logs appear here -->
+                    </div>
+
+                    <!-- LEVEL 8 CHALLENGE -->
+                    <div class="challenge-box">
+                        <h3>🏆 Challenge: Sentiment Trap</h3>
+                        <p><strong>Mission:</strong> The AI is overly optimistic. Find a sentence that makes it say
+                            <strong>NEGATIVE</strong>.
+                        </p>
+                        <div id="l8-challenge-result" class="result-msg">Current Sentiment: ???</div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
